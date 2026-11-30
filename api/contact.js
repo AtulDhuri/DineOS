@@ -41,6 +41,7 @@ export default async (req, res) => {
     const safeType = escapeHtml(inquiryType)
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br />')
 
+    // Notify DineOS team
     await transporter.sendMail({
       from: `"DineOS Contact" <${process.env.EMAIL_USER}>`,
       to: process.env.CONTACT_EMAIL || 'contact@dineos.cloud',
@@ -48,6 +49,33 @@ export default async (req, res) => {
       subject: `New Contact Form Submission - ${inquiryType}`,
       text: `Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}`,
       html: `<h2>New Contact Form Submission</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Inquiry Type:</strong> ${safeType}</p><hr /><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
+    })
+
+    // Confirmation email to the user
+    await transporter.sendMail({
+      from: `"DineOS" <${process.env.EMAIL_USER}>`,
+      to: email,
+      replyTo: process.env.CONTACT_EMAIL || 'contact@dineos.cloud',
+      subject: 'We received your message — DineOS',
+      text: `Hi ${name},\n\nThank you for reaching out to DineOS!\n\nWe've received your message and our team will get back to you within 5 working days.\n\nYour inquiry details:\nType: ${inquiryType}\nMessage: ${message}\n\nIf you need urgent assistance, feel free to reply to this email or reach us at ${process.env.CONTACT_EMAIL || 'contact@dineos.cloud'}.\n\nBest regards,\nThe DineOS Team`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#0F172A">
+          <div style="background:linear-gradient(135deg,#FF9800,#F57C00);padding:32px;border-radius:12px 12px 0 0;text-align:center">
+            <h1 style="color:#fff;margin:0;font-size:28px">DineOS</h1>
+          </div>
+          <div style="background:#F8FAFC;padding:32px;border-radius:0 0 12px 12px;border:1px solid #E2E8F0;border-top:none">
+            <h2 style="color:#0F172A;margin-top:0">We received your message!</h2>
+            <p style="color:#64748B">Hi <strong style="color:#0F172A">${safeName}</strong>,</p>
+            <p style="color:#64748B">Thank you for getting in touch with DineOS. Our team has received your message and will get back to you within <strong style="color:#0F172A">5 working days</strong>.</p>
+            <div style="background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:20px;margin:24px 0">
+              <p style="margin:0 0 8px;color:#64748B;font-size:14px"><strong style="color:#0F172A">Inquiry Type:</strong> ${safeType}</p>
+              <p style="margin:0;color:#64748B;font-size:14px"><strong style="color:#0F172A">Your Message:</strong><br/>${safeMessage}</p>
+            </div>
+            <p style="color:#64748B">If you need urgent assistance, reply to this email or reach us at <a href="mailto:${process.env.CONTACT_EMAIL || 'contact@dineos.cloud'}" style="color:#FF9800">${process.env.CONTACT_EMAIL || 'contact@dineos.cloud'}</a>.</p>
+            <p style="color:#64748B;margin-bottom:0">Best regards,<br/><strong style="color:#0F172A">The DineOS Team</strong></p>
+          </div>
+        </div>
+      `,
     })
 
     return res.status(200).json({ success: true, message: 'Email sent successfully' })
