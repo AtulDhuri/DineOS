@@ -156,7 +156,7 @@ export const Pricing: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-6 w-full md:w-auto">
-              <div className="hidden md:block w-80">
+              <div className="w-full md:w-80">
                 <CustomSelect
                   label="Currency"
                   name="currency"

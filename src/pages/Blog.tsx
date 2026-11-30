@@ -88,11 +88,6 @@ export const Blog: React.FC = () => {
             subtitle="Expert tips, industry trends, and best practices for modern restaurant operations."
             tagline="Blog"
           />
-        </div>
-      </section>
-
-      <section className="bg-white section-padding">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8">
             {blogPosts.map((post, i) => (
               <motion.div
@@ -103,8 +98,8 @@ export const Blog: React.FC = () => {
                 whileHover={{ y: -4 }}
                 className="glass-card p-8 rounded-3xl border border-[#E2E8F0] hover:border-brand-500/50 transition-all duration-300 group"
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-6 ${post.icon.name === 'FileText' ? 'text-brand-600' : 'text-brand-600'}`}>
-                  <post.icon className="text-xl" />
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-6 bg-brand-500/10 border border-brand-500/20">
+                  <post.icon className="text-brand-600" size={20} />
                 </div>
                 <span className="text-xs font-bold text-brand-600 uppercase tracking-wider mb-3 block">{post.category}</span>
                 <h3 className="text-xl font-bold text-[#0F172A] mb-3 group-hover:text-brand-600 transition-colors">{post.title}</h3>

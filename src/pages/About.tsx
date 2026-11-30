@@ -44,24 +44,26 @@ export const About: React.FC = () => {
       />
 
       <section className="section-padding">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title="About DineOS"
-            subtitle="We're building the operating system that modern restaurants need to thrive."
-            tagline="Our Story"
-          />
-
-          <div className="mt-12 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <SectionHeader
+                title="About DineOS"
+                subtitle="We're building the operating system that modern restaurants need to thrive."
+                tagline="Our Story"
+                align="left"
+              />
+            </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="glass-card rounded-3xl p-8 md:p-12 border border-[#E2E8F0]"
+              className="glass-card rounded-3xl p-8 md:p-10 border border-[#E2E8F0]"
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-[#0F172A] mb-4">The Operating System for Modern Restaurants</h2>
-              <p className="text-[#64748B] text-lg leading-relaxed mb-6">
+              <h2 className="text-2xl font-bold text-[#0F172A] mb-4">The Operating System for Modern Restaurants</h2>
+              <p className="text-[#64748B] leading-relaxed mb-4">
                 DineOS was born from a simple observation: restaurants are using outdated systems, paper tickets, and disjointed tools to manage their operations. We set out to change that.
               </p>
-              <p className="text-[#64748B] text-lg leading-relaxed">
+              <p className="text-[#64748B] leading-relaxed">
                 DineOS is not just a QR menu. It's a complete Restaurant Operations Platform that handles prepaid ordering, postpaid billing, kitchen management, waiter operations, zone management, dynamic pricing, and analytics — all in one unified platform.
               </p>
             </motion.div>

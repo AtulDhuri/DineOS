@@ -155,7 +155,7 @@ export const Contact: React.FC = () => {
                   {submitError || 'Failed to send message. Please try again or email us directly at contact@dineos.cloud'}
                 </div>
               )}
-              <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="relative">
                   <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]">
                     <Users size={18} />

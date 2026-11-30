@@ -104,11 +104,6 @@ export const Solutions: React.FC = () => {
             subtitle="DineOS adapts to your specific industry — whether you run a cafe, hotel, fine dining restaurant, or resort."
             tagline="Industry Solutions"
           />
-        </div>
-      </section>
-
-      <section className="bg-white section-padding">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-6">
             {solutions.map((sol, i) => (
               <motion.div

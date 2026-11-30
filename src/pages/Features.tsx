@@ -120,11 +120,6 @@ export const Features: React.FC = () => {
             subtitle="Every feature designed to solve real restaurant operational challenges — from ordering to analytics."
             tagline="Feature Overview"
           />
-        </div>
-      </section>
-
-      <section className="bg-white section-padding">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, i) => (
               <motion.div

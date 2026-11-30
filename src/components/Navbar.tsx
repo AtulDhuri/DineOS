@@ -6,9 +6,11 @@ import { Link, useLocation } from 'react-router-dom'
 interface NavbarProps { scrolled?: boolean }
 
 const links = [
-  { label: 'Workflows', href: '/demo' },
+  { label: 'Product', href: '/product' },
+  { label: 'Features', href: '/features' },
   { label: 'Solutions', href: '/solutions' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
 ]
 
 export const Navbar: React.FC<NavbarProps> = ({ scrolled = false }) => {

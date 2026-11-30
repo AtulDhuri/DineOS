@@ -47,24 +47,37 @@ export const Home: React.FC = () => {
       <SEO title="Restaurant Operations, Simplified" description="DineOS is a QR-based restaurant ordering and management platform: QR ordering, kitchen status, service requests, billing and analytics in one place." path="/" />
 
       {/* Hero */}
-      <section className="relative overflow-hidden px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28">
+      <section className="relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pb-28 lg:pt-24">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-gradient-to-b from-brand-100/80 via-brand-50/50 to-transparent" />
         <div className="pointer-events-none absolute -right-24 top-24 h-96 w-96 rounded-full bg-brand-300/30 blur-[110px]" />
         <div className="container-custom relative">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-600 shadow-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />QR-based restaurant ordering & management</span>
-            <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-7xl">Restaurant Operations, <span className="bg-gradient-to-r from-brand-500 to-brand-300 bg-clip-text text-transparent">Simplified.</span></h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#64748B] sm:text-lg">Scan QR, Order Food, Track Kitchen Status, Manage Service Requests, and Run Your Restaurant from a Single Platform.</p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link to="/demo#booking" className="btn-primary">Book a Demo <ArrowRight size={18} /></Link>
-              <Link to="/features" className="btn-secondary">View Features</Link>
-            </div>
-          </div>
 
-          {/* Hero visual: platform tour video */}
-          <div id="tour" className="mx-auto mt-16 max-w-4xl scroll-mt-24">
-            <VideoPlayer />
-            <p className="mt-4 text-center text-sm text-[#64748B]">Watch the full platform tour: guest ordering, kitchen display and manager dashboard.</p>
+          {/* Two-column layout on desktop, stacked on mobile */}
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+
+            {/* Left: headline + CTA */}
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-600 shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />QR-based restaurant ordering & management
+              </span>
+              <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+                Restaurant Operations, <span className="bg-gradient-to-r from-brand-500 to-brand-300 bg-clip-text text-transparent">Simplified.</span>
+              </h1>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-[#64748B] sm:text-lg">
+                Scan QR, Order Food, Track Kitchen Status, Manage Service Requests, and Run Your Restaurant from a Single Platform.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link to="/demo#booking" className="btn-primary">Book a Demo <ArrowRight size={18} /></Link>
+                <Link to="/features" className="btn-secondary">View Features</Link>
+              </div>
+            </div>
+
+            {/* Right: platform tour video */}
+            <div id="tour" className="scroll-mt-24">
+              <VideoPlayer />
+              <p className="mt-3 text-center text-sm text-[#64748B]">Watch the full platform tour: guest ordering, kitchen display and manager dashboard.</p>
+            </div>
+
           </div>
         </div>
       </section>
