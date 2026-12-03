@@ -5,7 +5,8 @@ declare global {
   }
 }
 
-const MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim()
+// Injected at build time by vite.config.ts from GA_MEASUREMENT_ID.
+const MEASUREMENT_ID = __GA_MEASUREMENT_ID__.trim()
 const ID_PATTERN = /^G-[A-Z0-9]+$/
 const CONSENT_KEY = 'dineos_analytics_consent'
 
@@ -38,7 +39,7 @@ export const setConsent = (choice: ConsentChoice) => {
   if (initialized) applyConsent(choice)
 }
 
-/** Loads GA4 with analytics cookies denied until consent. Does nothing unless VITE_GA_MEASUREMENT_ID is valid. */
+/** Loads GA4 with analytics cookies denied until consent. Does nothing unless GA_MEASUREMENT_ID is valid. */
 export const initAnalytics = () => {
   if (initialized || typeof window === 'undefined' || !analyticsEnabled) return
   initialized = true
