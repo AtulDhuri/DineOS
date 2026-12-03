@@ -3,6 +3,7 @@ import { SEO } from '../components/ui/SEO'
 import { SectionHeader } from '../components/ui/SectionHeader'
 import { motion } from 'framer-motion'
 import { FileText, Clock, Tag, Users, Target } from 'lucide-react'
+import { getAttribution } from '../lib/attribution'
 
 const blogPosts = [
   {
@@ -63,6 +64,7 @@ export const Blog: React.FC = () => {
           email,
           inquiryType: 'newsletter',
           message: 'Please add this email address to the DineOS newsletter list.',
+          attribution: getAttribution(),
         }),
       })
       if (!response.ok) throw new Error('Newsletter request failed')

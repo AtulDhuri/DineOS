@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, Mail, MessageSquare, Phone, Users } from 'lucide-react'
 import CustomSelect from './ui/CustomSelect'
+import { getAttribution } from '../lib/attribution'
 
 const CONTACT_EMAIL = 'contact@dineos.cloud'
 const TIME_SLOTS = ['10:00 AM', '11:30 AM', '1:00 PM', '3:00 PM', '4:30 PM']
@@ -145,6 +146,7 @@ export const DemoBookingForm: React.FC = () => {
       dateLabel: formatDate(date),
       time,
       timezone: 'IST (India Standard Time)',
+      attribution: getAttribution(),
     }
 
     try {

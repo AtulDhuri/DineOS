@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Mail, Phone, MapPin, Clock, Users, MessageSquare } from 'lucide-react'
 import { Button } from './Button'
 import { CustomSelect } from './CustomSelect'
+import { getAttribution } from '../../lib/attribution'
 
 interface LeadFormProps {
   title?: string
@@ -45,6 +46,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 Phone: ${formData.get('phone')}
 Business Type: ${businessType}
 Additional Details: ${formData.get('details') || 'Not provided'}`,
+      attribution: getAttribution(),
     }
 
     try {

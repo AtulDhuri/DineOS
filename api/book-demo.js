@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer'
 import dotenv from 'dotenv'
+import { formatAttribution } from '../server/attribution.js'
 
 dotenv.config()
 
@@ -31,8 +32,9 @@ export default async (req, res) => {
     if (!name || !email || !restaurant || !businessType || !dateLabel || !time) return res.status(400).json({ error: 'Please complete the required booking fields' })
     if (!validEmail(email)) return res.status(400).json({ error: 'Please provide a valid email address' })
 
-    const text = `Name: ${name}\nEmail: ${email}\nRestaurant: ${restaurant}\nPhone: ${phone || 'Not provided'}\nBusiness Type: ${businessType}\nPreferred Slot: ${dateLabel}, ${time} (${timezone})\nAdditional Details: ${details || 'Not provided'}`
-    const html = `<h2>DineOS demo booking request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Restaurant:</strong> ${escapeHtml(restaurant)}</p><p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p><p><strong>Business Type:</strong> ${escapeHtml(businessType)}</p><p><strong>Preferred Slot:</strong> ${escapeHtml(dateLabel)}, ${escapeHtml(time)} (${escapeHtml(timezone)})</p><p><strong>Additional Details:</strong><br />${escapeHtml(details || 'Not provided').replace(/\n/g, '<br />')}</p>`
+    const source = formatAttribution(req.body?.attribution, req.headers)
+    const text = `Name: ${name}\nEmail: ${email}\nRestaurant: ${restaurant}\nPhone: ${phone || 'Not provided'}\nBusiness Type: ${businessType}\nPreferred Slot: ${dateLabel}, ${time} (${timezone})\nAdditional Details: ${details || 'Not provided'}${source.text}`
+    const html = `<h2>DineOS demo booking request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Restaurant:</strong> ${escapeHtml(restaurant)}</p><p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p><p><strong>Business Type:</strong> ${escapeHtml(businessType)}</p><p><strong>Preferred Slot:</strong> ${escapeHtml(dateLabel)}, ${escapeHtml(time)} (${escapeHtml(timezone)})</p><p><strong>Additional Details:</strong><br />${escapeHtml(details || 'Not provided').replace(/\n/g, '<br />')}</p>${source.html}`
 
     await transporter.sendMail({
       from: `"DineOS Demo" <${process.env.EMAIL_USER}>`,

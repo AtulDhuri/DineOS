@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer'
 import dotenv from 'dotenv'
+import { formatAttribution } from '../server/attribution.js'
 
 dotenv.config()
 
@@ -40,6 +41,7 @@ export default async (req, res) => {
     const safeEmail = escapeHtml(email)
     const safeType = escapeHtml(inquiryType)
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br />')
+    const source = formatAttribution(req.body?.attribution, req.headers)
 
     // Notify DineOS team
     await transporter.sendMail({
@@ -47,8 +49,8 @@ export default async (req, res) => {
       to: process.env.CONTACT_EMAIL || 'contact@dineos.cloud',
       replyTo: email,
       subject: `New Contact Form Submission - ${inquiryType}`,
-      text: `Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}`,
-      html: `<h2>New Contact Form Submission</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Inquiry Type:</strong> ${safeType}</p><hr /><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
+      text: `Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}${source.text}`,
+      html: `<h2>New Contact Form Submission</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Inquiry Type:</strong> ${safeType}</p><hr /><p><strong>Message:</strong></p><p>${safeMessage}</p>${source.html}`,
     })
 
     // Confirmation email to the user

@@ -13,6 +13,8 @@ import { About } from './pages/About'
 import { Contact } from './pages/Contact'
 import { Blog } from './pages/Blog'
 import { NotFound } from './pages/NotFound'
+import { trackPageView } from './lib/analytics'
+import { CookieBanner } from './components/ui/CookieBanner'
 
 const ScrollToTop: React.FC = () => {
   const { pathname, hash } = useLocation()
@@ -27,6 +29,18 @@ const ScrollToTop: React.FC = () => {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [pathname, hash])
+
+  return null
+}
+
+const PageViewTracker: React.FC = () => {
+  const { pathname, search } = useLocation()
+
+  React.useEffect(() => {
+    // Wait a tick so react-helmet has updated document.title.
+    const id = window.setTimeout(() => trackPageView(`${pathname}${search}`), 100)
+    return () => window.clearTimeout(id)
+  }, [pathname, search])
 
   return null
 }
@@ -46,6 +60,8 @@ export const App: React.FC = () => {
   return (
     <HelmetProvider>
       <BrowserRouter>
+        <PageViewTracker />
+        <CookieBanner />
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />

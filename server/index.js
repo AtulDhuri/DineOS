@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 import cors from 'cors'
 import nodemailer from 'nodemailer'
 import dotenv from 'dotenv'
+import { formatAttribution } from './attribution.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -57,6 +58,7 @@ app.post('/api/contact', async (req, res) => {
     const safeEmail = escapeHtml(email)
     const safeType = escapeHtml(inquiryType)
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br />')
+    const source = formatAttribution(req.body?.attribution, req.headers)
 
     // Notify DineOS team
     await transporter.sendMail({
@@ -64,7 +66,7 @@ app.post('/api/contact', async (req, res) => {
       to: process.env.CONTACT_EMAIL || 'contact@dineos.cloud',
       replyTo: email,
       subject: `New Contact Form Submission - ${inquiryType}`,
-      text: `Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}`,
+      text: `Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}${source.text}`,
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${safeName}</p>
@@ -73,6 +75,7 @@ app.post('/api/contact', async (req, res) => {
         <hr />
         <p><strong>Message:</strong></p>
         <p>${safeMessage}</p>
+        ${source.html}
       `,
     })
 
@@ -125,8 +128,9 @@ app.post('/api/book-demo', async (req, res) => {
     if (!name || !email || !restaurant || !businessType || !dateLabel || !time) return res.status(400).json({ error: 'Please complete the required booking fields' })
     if (!validEmail(email)) return res.status(400).json({ error: 'Please provide a valid email address' })
 
-    const text = `Name: ${name}\nEmail: ${email}\nRestaurant: ${restaurant}\nPhone: ${phone || 'Not provided'}\nBusiness Type: ${businessType}\nPreferred Slot: ${dateLabel}, ${time} (${timezone})\nAdditional Details: ${details || 'Not provided'}`
-    const html = `<h2>DineOS demo booking request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Restaurant:</strong> ${escapeHtml(restaurant)}</p><p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p><p><strong>Business Type:</strong> ${escapeHtml(businessType)}</p><p><strong>Preferred Slot:</strong> ${escapeHtml(dateLabel)}, ${escapeHtml(time)} (${escapeHtml(timezone)})</p><p><strong>Additional Details:</strong><br />${escapeHtml(details || 'Not provided').replace(/\n/g, '<br />')}</p>`
+    const source = formatAttribution(req.body?.attribution, req.headers)
+    const text = `Name: ${name}\nEmail: ${email}\nRestaurant: ${restaurant}\nPhone: ${phone || 'Not provided'}\nBusiness Type: ${businessType}\nPreferred Slot: ${dateLabel}, ${time} (${timezone})\nAdditional Details: ${details || 'Not provided'}${source.text}`
+    const html = `<h2>DineOS demo booking request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Restaurant:</strong> ${escapeHtml(restaurant)}</p><p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p><p><strong>Business Type:</strong> ${escapeHtml(businessType)}</p><p><strong>Preferred Slot:</strong> ${escapeHtml(dateLabel)}, ${escapeHtml(time)} (${escapeHtml(timezone)})</p><p><strong>Additional Details:</strong><br />${escapeHtml(details || 'Not provided').replace(/\n/g, '<br />')}</p>${source.html}`
 
     await transporter.sendMail({ from: `"DineOS Demo" <${process.env.EMAIL_USER}>`, to: process.env.CONTACT_EMAIL || 'contact@dineos.cloud', replyTo: email, subject: `New DineOS demo request - ${dateLabel} ${time}`, text, html })
     await transporter.sendMail({ from: `"DineOS" <${process.env.EMAIL_USER}>`, to: email, replyTo: process.env.CONTACT_EMAIL || 'contact@dineos.cloud', subject: 'Your DineOS demo request was received', text: `Hi ${name},\n\nWe received your DineOS demo request for ${dateLabel} at ${time} (${timezone}). Our team will try to reach you within 5 working days to confirm the walkthrough.\n\nDineOS Team`, html: `<p>Hi ${escapeHtml(name)},</p><p>We received your DineOS demo request for <strong>${escapeHtml(dateLabel)} at ${escapeHtml(time)} (${escapeHtml(timezone)})</strong>.</p><p>Our team will try to reach you within 5 working days to confirm the walkthrough.</p><p>DineOS Team</p>` })

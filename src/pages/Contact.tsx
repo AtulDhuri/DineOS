@@ -4,6 +4,7 @@ import { SectionHeader } from '../components/ui/SectionHeader'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, ArrowRight, Users, CheckCircle } from 'lucide-react'
 import { CustomSelect } from '../components/ui/CustomSelect'
+import { getAttribution } from '../lib/attribution'
 
 export const Contact: React.FC = () => {
   const [submitted, setSubmitted] = useState(false)
@@ -34,6 +35,7 @@ export const Contact: React.FC = () => {
       email: formData.get('email') || '',
       inquiryType: inquiryType || formData.get('inquiryType') || '',
       message: formData.get('message') || '',
+      attribution: getAttribution(),
     }
 
     try {
