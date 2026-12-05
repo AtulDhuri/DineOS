@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, Mail, MessageSquare, Phone, Users } from 'lucide-react'
 import CustomSelect from './ui/CustomSelect'
 import { getAttribution } from '../lib/attribution'
+import { trackEvent } from '../lib/analytics'
 
 const CONTACT_EMAIL = 'contact@dineos.cloud'
 const TIME_SLOTS = ['10:00 AM', '11:30 AM', '1:00 PM', '3:00 PM', '4:30 PM']
@@ -158,6 +159,7 @@ export const DemoBookingForm: React.FC = () => {
       const result = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(result.error || 'Booking service unavailable')
       setStatus('success')
+      trackEvent('generate_lead', { form_name: 'demo_booking', business_type: businessType })
       setBusinessType('')
       setMessage(result.message || 'Your demo request has been confirmed.')
     } catch (error) {

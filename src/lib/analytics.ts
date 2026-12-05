@@ -41,6 +41,16 @@ export const setConsent = (choice: ConsentChoice) => {
 /** Kept for the existing call in main.tsx. The tag is already in index.html, so nothing to load here. */
 export const initAnalytics = () => undefined
 
+/**
+ * Records a conversion or other action. With Tag Manager it becomes a dataLayer event that a
+ * Custom Event trigger can listen for. Never pass personal data (names, emails, phone numbers).
+ */
+export const trackEvent = (name: string, params: Record<string, string | number> = {}) => {
+  if (!analyticsEnabled || typeof window.gtag !== 'function') return
+  if (GTM_ID) window.dataLayer.push({ event: name, ...params })
+  else window.gtag('event', name, params)
+}
+
 export const trackPageView = (path: string) => {
   if (!analyticsEnabled || typeof window.gtag !== 'function') return
   const details = { page_path: path, page_location: window.location.href, page_title: document.title }

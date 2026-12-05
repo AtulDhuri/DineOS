@@ -4,6 +4,7 @@ import { SectionHeader } from '../components/ui/SectionHeader'
 import { motion } from 'framer-motion'
 import { FileText, Clock, Tag, Users, Target } from 'lucide-react'
 import { getAttribution } from '../lib/attribution'
+import { trackEvent } from '../lib/analytics'
 
 const blogPosts = [
   {
@@ -69,6 +70,7 @@ export const Blog: React.FC = () => {
       })
       if (!response.ok) throw new Error('Newsletter request failed')
       setStatus('success')
+      trackEvent('newsletter_signup', { form_name: 'newsletter' })
       setEmail('')
     } catch {
       setStatus('error')

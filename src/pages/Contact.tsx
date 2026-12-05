@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, ArrowRight, Users, CheckCircle } from 'lucide-react'
 import { CustomSelect } from '../components/ui/CustomSelect'
 import { getAttribution } from '../lib/attribution'
+import { trackEvent } from '../lib/analytics'
 
 export const Contact: React.FC = () => {
   const [submitted, setSubmitted] = useState(false)
@@ -51,6 +52,7 @@ export const Contact: React.FC = () => {
       }
 
       setSubmitted(true)
+      trackEvent('generate_lead', { form_name: 'contact', inquiry_type: String(payload.inquiryType || 'general') })
     } catch (error) {
       console.error('Contact form error:', error)
       setSubmitError(error instanceof Error ? error.message : 'Failed to send message')

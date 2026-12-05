@@ -4,6 +4,7 @@ import { ArrowRight, Mail, Phone, MapPin, Clock, Users, MessageSquare } from 'lu
 import { Button } from './Button'
 import { CustomSelect } from './CustomSelect'
 import { getAttribution } from '../../lib/attribution'
+import { trackEvent } from '../../lib/analytics'
 
 interface LeadFormProps {
   title?: string
@@ -62,6 +63,7 @@ Additional Details: ${formData.get('details') || 'Not provided'}`,
       }
 
       setStatus('success')
+      trackEvent('generate_lead', { form_name: 'lead_form', business_type: businessType || 'unknown' })
       setStatusMessage('Thanks — your request has been sent. Our team will try to reach you within 5 working days to arrange your walkthrough.')
       setBusinessType('')
       formRef.current?.reset()
