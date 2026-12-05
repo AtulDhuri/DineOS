@@ -5,16 +5,15 @@ declare global {
   }
 }
 
-// Injected at build time by vite.config.ts from GA_MEASUREMENT_ID.
-const MEASUREMENT_ID = __GA_MEASUREMENT_ID__.trim()
-const ID_PATTERN = /^G-[A-Z0-9]+$/
+// Injected at build time by vite.config.ts. The Google tag itself is written into index.html there.
+// Tag Manager (GTM_ID) wins over a direct Analytics tag (GA_MEASUREMENT_ID); only one is ever active.
+const GTM_ID: string = __GTM_ID__
+const GA_ID: string = __GA_MEASUREMENT_ID__
 const CONSENT_KEY = 'dineos_analytics_consent'
 
 export type ConsentChoice = 'granted' | 'denied'
 
-let initialized = false
-
-export const analyticsEnabled = Boolean(MEASUREMENT_ID && ID_PATTERN.test(MEASUREMENT_ID))
+export const analyticsEnabled = Boolean(GTM_ID || GA_ID)
 
 export const getStoredConsent = (): ConsentChoice | null => {
   try {
@@ -25,57 +24,30 @@ export const getStoredConsent = (): ConsentChoice | null => {
   }
 }
 
-const applyConsent = (choice: ConsentChoice) => {
-  window.gtag('consent', 'update', { analytics_storage: choice })
-}
-
-/** Saves the visitor's choice and tells GA4. */
+/** Saves the visitor's choice and tells Google. */
 export const setConsent = (choice: ConsentChoice) => {
   try {
     localStorage.setItem(CONSENT_KEY, choice)
   } catch {
     // Choice just won't persist; the banner will ask again next visit.
   }
-  if (initialized) applyConsent(choice)
+  if (!analyticsEnabled || typeof window.gtag !== 'function') return
+  window.gtag('consent', 'update', { analytics_storage: choice })
+  // The page view sent on load happened before consent, so it was cookieless and can't be
+  // attributed to a source. Re-send it now that cookies are allowed.
+  if (choice === 'granted') trackPageView(`${window.location.pathname}${window.location.search}`)
 }
 
-/** Loads GA4 with analytics cookies denied until consent. Does nothing unless GA_MEASUREMENT_ID is valid. */
-export const initAnalytics = () => {
-  if (initialized || typeof window === 'undefined' || !analyticsEnabled) return
-  initialized = true
-
-  window.dataLayer = window.dataLayer || []
-  window.gtag = function gtag() {
-    // gtag.js requires the Arguments object, not an array.
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer.push(arguments)
-  }
-
-  // Consent defaults must be set before config. Everything stays denied until the visitor accepts.
-  window.gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  })
-  const stored = getStoredConsent()
-  if (stored === 'granted') applyConsent('granted')
-
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`
-  document.head.appendChild(script)
-
-  window.gtag('js', new Date())
-  // Page views are sent manually on each route change (single-page app).
-  window.gtag('config', MEASUREMENT_ID, { send_page_view: false })
-}
+/** Kept for the existing call in main.tsx. The tag is already in index.html, so nothing to load here. */
+export const initAnalytics = () => undefined
 
 export const trackPageView = (path: string) => {
-  if (!initialized) return
-  window.gtag('event', 'page_view', {
-    page_path: path,
-    page_location: window.location.href,
-    page_title: document.title,
-  })
+  if (!analyticsEnabled || typeof window.gtag !== 'function') return
+  const details = { page_path: path, page_location: window.location.href, page_title: document.title }
+  if (GTM_ID) {
+    // Tag Manager listens for this custom event (see the GTM setup steps).
+    window.dataLayer.push({ event: 'spa_page_view', ...details })
+  } else {
+    window.gtag('event', 'page_view', details)
+  }
 }
